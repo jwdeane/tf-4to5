@@ -31,6 +31,9 @@ override.tf.json
 
 # Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
 # example: *tfplan*
+*.out
+*tfplan*
+planout
 
 # Ignore CLI configuration files
 .terraformrc
@@ -45,3 +48,10 @@ terraform.rc
 
 # account token from create-token.py
 token.txt
+
+# Binary files and downloaded executables
+terraform
+terraform_*
+*.zip
+*.tar.gz
+*.exe
