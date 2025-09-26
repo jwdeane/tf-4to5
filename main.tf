@@ -42,7 +42,7 @@ resource "cloudflare_zone_settings_override" "this" {
 }
 
 # Access Application
-resource "cloudflare_access_application" "staging_app" {
+resource "cloudflare_access_application" "this" {
   account_id                = var.account_id
   name                      = "${var.demo_name} application"
   domain                    = var.zone_name
