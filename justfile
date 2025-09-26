@@ -32,7 +32,6 @@ apply:
 # terraform destroy
 destroy:
     cf-vault exec {{ DEMO_NAME }} -- terraform destroy
-    rm token.txt
 
 # verify token with cf-vault
 @verify-token:
@@ -42,6 +41,19 @@ destroy:
 [no-exit-message]
 @create-token zone_id:
     cf-vault exec global -- uv run --script create-token.py {{ ACCOUNT_ID }} {{ zone_id }}
+
+
+# delete an account-scoped token
+[no-exit-message]
+delete-token:
+    #!/usr/bin/env bash
+    if [ ! -f token.txt ]; then
+        echo "token.txt not found"
+        exit 1
+    fi
+    TOKEN=$(awk '/^Token ID:/ {print $3}' token.txt)
+    rm token.txt
+    cf-vault exec global -- uv run --script delete-token.py {{ ACCOUNT_ID }} $TOKEN
 
 # create the demo zone
 [no-exit-message]
