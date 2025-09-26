@@ -170,6 +170,8 @@ In order to test this new cli, copy the working directory to a new directory (`m
 ⚠️ this is **NOT ADVISED** anywhere other than in this testing scenario. The reason we'll commit `terraform.tfstate` in this test is so that we can see a diff of the changes that the`migrate` cli makes.
 
 ```bash
+GOBIN=$(pwd) go install github.com/cloudflare/terraform-provider-cloudflare/cmd/migrate@next
+
 ./migrate --grit=false --transformer=true --zone-settings-module --skip-imports
 Running Go-based YAML transformations...
 Using embedded transformer configs from GitHub
